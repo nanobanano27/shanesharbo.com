@@ -1,0 +1,372 @@
+/* Sizes and colors: change them here */
+:root {
+    --header-height: 60px;
+    --footer-height: 50px;
+    --menu-width: 200px;
+    --theme: #990099;        /* main theme color */
+    --theme-dark: #660066;   /* drop-downs, hover */
+    --theme-darker: #4d004d; /* footer */
+    --theme-light: #f5e0f5;  /* side menu hover */
+    --link: #990099;         /* links on light backgrounds */
+    --page-color: #fbf5fb;
+    --side-color: #fff;
+    --text: #332233;
+    --bar-text: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--page-color);
+}
+
+a { color: var(--link); }
+a:hover { color: var(--theme-dark); }
+
+h1 { color: var(--theme); }
+
+/* Short accent line under page headings */
+h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    background: var(--theme);
+}
+
+/* Outline for keyboard users */
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+/* Page content: the padding keeps it clear of the floating menus */
+main {
+    padding: calc(var(--header-height) + 20px) 20px calc(var(--footer-height) + 20px) calc(var(--menu-width) + 20px);
+    text-align: center;
+}
+
+/* Header, floats at the top */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    height: var(--header-height);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: var(--theme);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.site-header a {
+    color: var(--bar-text);
+    text-decoration: none;
+}
+
+.site-name { font-size: 22px; font-weight: bold; }
+
+.menu, .dropdown, .left-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu { display: flex; }
+.menu li { position: relative; }
+
+.menu a {
+    display: block;
+    padding: 0 15px;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: var(--header-height);
+    transition: background 0.15s;
+}
+
+.menu a:hover, .menu a:focus { background: var(--theme-dark); }
+
+/* Drop-downs: open on hover, tap or keyboard focus */
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background: var(--theme-dark);
+    border-radius: 0 0 6px 6px;
+    max-height: calc(100vh - var(--header-height) - var(--footer-height));
+    overflow-y: auto;
+    white-space: nowrap;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.menu li:hover > .dropdown,
+.menu li:focus-within > .dropdown { display: block; }
+
+.dropdown a {
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 40px;
+}
+
+.dropdown a:hover, .dropdown a:focus { background: var(--theme-darker); }
+
+/* Left menu, floats between header and footer */
+.left-menu {
+    position: fixed;
+    top: var(--header-height);
+    bottom: var(--footer-height);
+    left: 0;
+    z-index: 10;
+    width: var(--menu-width);
+    padding: 20px 0;
+    overflow-y: auto;
+    background: var(--side-color);
+    border-right: 1px solid var(--theme-light);
+}
+
+.left-menu h2 {
+    margin: 0 20px 10px;
+    font-size: 18px;
+    color: var(--link);
+}
+
+.left-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--text);
+    text-decoration: none;
+    border-left: 4px solid transparent;
+    transition: background 0.15s;
+}
+
+.left-menu a:hover, .left-menu a:focus {
+    background: var(--theme-light);
+    border-left-color: var(--theme);
+}
+
+/* Footer, floats at the bottom */
+.site-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    height: var(--footer-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--theme-darker);
+    color: var(--bar-text);
+}
+
+.site-footer a { color: var(--bar-text); }
+
+/* Small screens */
+@media (max-width: 600px) {
+    :root { --menu-width: 110px; }
+    .site-name { display: none; }
+    .site-header { padding: 0; }
+    .menu > li > a { padding: 0 6px; font-size: 14px; }
+    .menu > li:last-child .dropdown { left: auto; right: 0; }
+    .site-footer { gap: 10px; font-size: 13px; }
+}
+
+/* Forms */
+.request-form {
+    max-width: 320px;
+    margin: 20px auto;
+}
+
+.request-form label {
+    margin-top: 15px;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.request-form input,
+.request-form button {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+.request-form input { border: 1px solid var(--theme); }
+
+.request-form button {
+    margin-top: 10px;
+    border: 0;
+    background: var(--theme);
+    color: var(--bar-text);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.request-form button:hover,
+.request-form button:focus { background: var(--theme-dark); }
+
+.form-trap { display: none; }
+.form-message { font-weight: bold; }
+.form-error { color: #b00020; }
+
+/* Class projects */
+.classwork h2, .classwork h3 { color: var(--theme); }
+.classwork img { max-width: 100%; height: auto; vertical-align: middle; }
+.classwork ol { display: inline-block; text-align: left; }
+.classwork .long-text { max-width: 800px; margin: 0 auto; text-align: left; }
+
+.classwork input:not([type="radio"]),
+.classwork select,
+.classwork textarea,
+.classwork button {
+    padding: 8px 12px;
+    font: inherit;
+    border: 1px solid var(--theme);
+    border-radius: 6px;
+}
+
+.classwork textarea { width: 100%; max-width: 800px; }
+
+.classwork button,
+.classwork input[type="submit"] {
+    margin: 4px;
+    background: var(--theme);
+    color: var(--bar-text);
+    cursor: pointer;
+}
+
+.classwork button:hover,
+.classwork input[type="submit"]:hover { background: var(--theme-dark); }
+
+.classwork table { margin: 0 auto; border-collapse: collapse; text-align: left; }
+.classwork td, .classwork th { padding: 6px 10px; }
+.classwork th { background: var(--theme); color: var(--bar-text); }
+.classwork tbody tr:nth-child(even) { background: var(--theme-light); }
+.table-scroll { overflow-x: auto; }
+
+.hands { font-size: 60px; }
+.video { width: 100%; max-width: 800px; aspect-ratio: 16 / 9; border: 0; }
+
+.color-box {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 120px 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.php-code {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    overflow-x: auto;
+    background: #000;
+    border-radius: 6px;
+    text-align: left;
+}
+
+.php-code pre, .php-code code {
+    margin: 0;
+    font-family: Consolas, "Courier New", monospace;
+    white-space: pre;
+}
+
+/* Coins: same size for every currency */
+.classwork img[src$="heads.png"],
+.classwork img[src$="tails.png"] { width: 80px; height: 80px; object-fit: contain; }
+
+/* Pie chart */
+.pie-chart {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.pie-chart svg { width: 100%; max-width: 300px; }
+.pie-chart path { stroke: var(--page-color); stroke-width: 2; }
+.pie-chart g:hover path { opacity: 0.85; }
+.pie-chart text { font-size: 22px; font-weight: bold; text-anchor: middle; dominant-baseline: central; }
+.pie-chart ol { margin: 0; padding: 0; list-style: none; }
+
+.pie-chart .swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    border-radius: 3px;
+}
+
+/* Side menu jumps: stop below the floating header, and scroll smoothly */
+html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-height) + 20px); }
+.left-menu a { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+/* Side menu: Top stands apart, with a divider between the sections */
+.left-menu li + li { border-top: 1px solid #dcc3dc; }
+
+.left-menu .top-link { margin-bottom: 20px; }
+
+.left-menu .top-link a {
+    background: var(--theme);
+    color: var(--bar-text);
+    font-weight: bold;
+}
+
+.left-menu .top-link a:hover, .left-menu .top-link a:focus {
+    background: var(--theme-dark);
+    border-left-color: var(--theme-dark);
+}
+.left-menu .top-link + li { border-top: 0; }
+
+/* Blackjack */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    min-height: 84px;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 84px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #222;
+    background: #fff;
+    border: 1px solid #999;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card-red { color: #c00000; }
+.card-back { color: var(--bar-text); background: var(--theme); }
+/* Tight spacing, so the whole table fits on a laptop screen */
+.blackjack h1 { margin: 0 0 10px; }
+.blackjack h2 { margin: 10px 0 5px; }
+.blackjack p { margin: 8px 0; }
+.hand-total { min-height: 1.6em; }
+.game-message { min-height: 1.6em; font-size: 20px; font-weight: bold; }
+.rules { display: inline-block; margin: 0; text-align: left; }
+.classwork button:disabled, .classwork input:disabled { opacity: 0.45; cursor: not-allowed; }
