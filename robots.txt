@@ -1,0 +1,6 @@
+# Rules for search engines and other crawlers
+User-agent: *
+# Shared page pieces, not real pages
+Disallow: /header.php
+Disallow: /footer.php
+Disallow: /leftmenu.php
