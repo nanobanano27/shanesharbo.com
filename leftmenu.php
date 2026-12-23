@@ -1,5 +1,5 @@
 <?php /* Fills itself in from the page: every <h2>, plus anything with a data-section="Name" */ ?>
-<nav class="left-menu" aria-label="On this page">
+<nav id="left-menu" class="left-menu" aria-label="On this page">
     <h2>On This Page</h2>
     <ul id="section-menu">
         <li class="top-link"><a href="#">&uarr; Top</a></li>

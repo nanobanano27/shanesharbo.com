@@ -10,11 +10,11 @@ $agile = picture('agile.png', 'Agile SDLC');
 
 // Pie chart: phase, percent of the project, slice color, number color
 $phases = [
-    ['Analysis', 25, '#4d004d', '#fff'],
-    ['Design', 25, '#800080', '#fff'],
-    ['Development', 25, '#ad33ad', '#fff'],
-    ['Testing', 15, '#c966c9', '#000'],
-    ['Launch/Maintain', 10, '#d98cd9', '#000'],
+    ['Analysis', 25, '#1b2a49', '#fff'],
+    ['Design', 25, '#475569', '#fff'],
+    ['Development', 25, '#e83ecb', '#000'],
+    ['Testing', 15, '#22d3ee', '#000'],
+    ['Launch/Maintain', 10, '#a3b1c2', '#000'],
 ];
 
 // A point on a circle around the middle of the chart; $percent 0 is the top, going clockwise

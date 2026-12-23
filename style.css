@@ -3,15 +3,59 @@
     --header-height: 60px;
     --footer-height: 50px;
     --menu-width: 200px;
-    --theme: #990099;        /* main theme color */
-    --theme-dark: #660066;   /* drop-downs, hover */
-    --theme-darker: #4d004d; /* footer */
-    --theme-light: #f5e0f5;  /* side menu hover */
-    --link: #990099;         /* links on light backgrounds */
-    --page-color: #fbf5fb;
-    --side-color: #fff;
-    --text: #332233;
-    --bar-text: #fff;
+
+    /* Main theme: navy, slate and grey */
+    --theme: #1b2a49;        /* navy: header, headings, buttons */
+    --theme-dark: #14203a;   /* drop-downs */
+    --theme-darker: #0c1526; /* footer */
+    --theme-light: #dbe2ea;  /* striped table rows */
+    --slate: #334155;        /* side menu */
+    --slate-line: #4b5c73;   /* side menu dividers */
+    --border: #64748b;       /* form boxes */
+    --page-color: #eceff3;
+    --text: #1f2937;
+    --bar-text: #f1f5f9;     /* text on navy and slate */
+
+    /* Highlights */
+    --pink: #e83ecb;
+    --pink-dark: #b0179a;    /* pink behind white text */
+    --pink-light: #ff94ea;   /* pink text on navy and slate */
+    --cyan: #22d3ee;
+    --cyan-light: #7ce8f8;   /* button hover */
+    --cyan-dark: #0b6478;    /* cyan text on light grey */
+    --link: var(--pink-dark);
+
+    /* These change in dark mode, see below */
+    color-scheme: light;
+    --heading: var(--theme);
+    --subheading: var(--cyan-dark);
+    --link-hover: var(--cyan-dark);
+    --button: var(--theme);
+    --button-hover: var(--slate);
+    --field: #fff;           /* form boxes */
+    --error: #b00020;
+}
+
+/* Dark mode: used when the phone, computer or browser is set to dark */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --page-color: #0a101c;
+        --panel: #182235;    /* behind the page content */
+        --text: #dbe4ee;
+        --heading: #fff;
+        --subheading: var(--cyan);
+        --link: var(--pink-light);
+        --link-hover: var(--cyan);
+        --slate: #263347;
+        --slate-line: #3d4d64;
+        --border: #7b8ba3;
+        --theme-light: #24324a;
+        --button: #45556c;
+        --button-hover: #586a84;
+        --field: #0f1829;
+        --error: #ff9a9a;
+    }
 }
 
 * { box-sizing: border-box; }
@@ -25,9 +69,9 @@ body {
 }
 
 a { color: var(--link); }
-a:hover { color: var(--theme-dark); }
+a:hover { color: var(--link-hover); }
 
-h1 { color: var(--theme); }
+h1 { color: var(--heading); }
 
 /* Short accent line under page headings */
 h1::after {
@@ -37,7 +81,7 @@ h1::after {
     height: 4px;
     margin: 10px auto 0;
     border-radius: 2px;
-    background: var(--theme);
+    background: var(--pink);
 }
 
 /* Outline for keyboard users */
@@ -68,6 +112,18 @@ main {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
+/* Pink line along the bottom of the header */
+.site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--pink);
+    pointer-events: none;
+}
+
 .site-header a {
     color: var(--bar-text);
     text-decoration: none;
@@ -93,7 +149,7 @@ main {
     transition: background 0.15s;
 }
 
-.menu a:hover, .menu a:focus { background: var(--theme-dark); }
+.menu a:hover, .menu a:focus, .menu li:hover > a { background: var(--pink-dark); color: #fff; }
 
 /* Drop-downs: open on hover, tap or keyboard focus */
 .dropdown {
@@ -119,7 +175,10 @@ main {
     line-height: 40px;
 }
 
-.dropdown a:hover, .dropdown a:focus { background: var(--theme-darker); }
+.menu .dropdown a:hover, .menu .dropdown a:focus { background: var(--cyan); color: var(--theme); }
+
+/* Buttons that open the menus: only shown on small screens */
+.menu-toggle, .menu-backdrop { display: none; }
 
 /* Left menu, floats between header and footer */
 .left-menu {
@@ -131,28 +190,29 @@ main {
     width: var(--menu-width);
     padding: 20px 0;
     overflow-y: auto;
-    background: var(--side-color);
-    border-right: 1px solid var(--theme-light);
+    background: var(--slate);
+    border-right: 1px solid var(--slate-line);
 }
 
 .left-menu h2 {
     margin: 0 20px 10px;
     font-size: 18px;
-    color: var(--link);
+    color: var(--pink-light);
 }
 
 .left-menu a {
     display: block;
     padding: 10px 20px;
-    color: var(--text);
+    color: var(--bar-text);
     text-decoration: none;
     border-left: 4px solid transparent;
     transition: background 0.15s;
 }
 
 .left-menu a:hover, .left-menu a:focus {
-    background: var(--theme-light);
-    border-left-color: var(--theme);
+    background: var(--cyan);
+    color: var(--theme);
+    border-left-color: var(--pink);
 }
 
 /* Footer, floats at the bottom */
@@ -171,17 +231,8 @@ main {
     color: var(--bar-text);
 }
 
-.site-footer a { color: var(--bar-text); }
-
-/* Small screens */
-@media (max-width: 600px) {
-    :root { --menu-width: 110px; }
-    .site-name { display: none; }
-    .site-header { padding: 0; }
-    .menu > li > a { padding: 0 6px; font-size: 14px; }
-    .menu > li:last-child .dropdown { left: auto; right: 0; }
-    .site-footer { gap: 10px; font-size: 13px; }
-}
+.site-footer a { color: var(--pink-light); }
+.site-footer a:hover { color: var(--cyan); }
 
 /* Forms */
 .request-form {
@@ -204,26 +255,26 @@ main {
     border-radius: 6px;
 }
 
-.request-form input { border: 1px solid var(--theme); }
+.request-form input { border: 1px solid var(--border); }
 
 .request-form button {
     margin-top: 10px;
     border: 0;
-    background: var(--theme);
-    color: var(--bar-text);
+    background: var(--cyan);
+    color: var(--theme);
     font-weight: bold;
     cursor: pointer;
 }
 
 .request-form button:hover,
-.request-form button:focus { background: var(--theme-dark); }
+.request-form button:focus { background: var(--cyan-light); }
 
 .form-trap { display: none; }
 .form-message { font-weight: bold; }
-.form-error { color: #b00020; }
+.form-error { color: var(--error); }
 
 /* Class projects */
-.classwork h2, .classwork h3 { color: var(--theme); }
+.classwork h2, .classwork h3 { color: var(--subheading); }
 .classwork img { max-width: 100%; height: auto; vertical-align: middle; }
 .classwork ol { display: inline-block; text-align: left; }
 .classwork .long-text { max-width: 800px; margin: 0 auto; text-align: left; }
@@ -234,7 +285,7 @@ main {
 .classwork button {
     padding: 8px 12px;
     font: inherit;
-    border: 1px solid var(--theme);
+    border: 1px solid var(--border);
     border-radius: 6px;
 }
 
@@ -243,17 +294,30 @@ main {
 .classwork button,
 .classwork input[type="submit"] {
     margin: 4px;
-    background: var(--theme);
+    background: var(--button);
     color: var(--bar-text);
     cursor: pointer;
 }
 
 .classwork button:hover,
-.classwork input[type="submit"]:hover { background: var(--theme-dark); }
+.classwork input[type="submit"]:hover { background: var(--button-hover); }
+
+/* The main button on a form is cyan */
+.classwork button[type="submit"],
+.classwork input[type="submit"] { background: var(--cyan); border-color: var(--cyan); color: var(--theme); font-weight: bold; }
+
+.classwork button[type="submit"]:hover,
+.classwork input[type="submit"]:hover { background: var(--cyan-light); border-color: var(--cyan-light); }
+
+/* Pink outline on the form box you are typing in */
+main input:focus-visible,
+main select:focus-visible,
+main textarea:focus-visible,
+main button:focus-visible { outline: 3px solid var(--pink); outline-offset: 1px; border-color: var(--theme); }
 
 .classwork table { margin: 0 auto; border-collapse: collapse; text-align: left; }
 .classwork td, .classwork th { padding: 6px 10px; }
-.classwork th { background: var(--theme); color: var(--bar-text); }
+.classwork th { background: var(--theme); color: var(--bar-text); box-shadow: inset 0 -3px var(--cyan); }
 .classwork tbody tr:nth-child(even) { background: var(--theme-light); }
 .table-scroll { overflow-x: auto; }
 
@@ -273,7 +337,7 @@ main {
     margin: 0 auto;
     padding: 15px 20px;
     overflow-x: auto;
-    background: #000;
+    background: #0a101d;
     border-radius: 6px;
     text-align: left;
 }
@@ -320,19 +384,21 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
 }
 
 /* Side menu: Top stands apart, with a divider between the sections */
-.left-menu li + li { border-top: 1px solid #dcc3dc; }
+.left-menu li + li { border-top: 1px solid var(--slate-line); }
 
 .left-menu .top-link { margin-bottom: 20px; }
 
 .left-menu .top-link a {
-    background: var(--theme);
-    color: var(--bar-text);
+    background: var(--pink-dark);
+    color: #fff;
+    border-left-color: var(--pink);
     font-weight: bold;
 }
 
 .left-menu .top-link a:hover, .left-menu .top-link a:focus {
-    background: var(--theme-dark);
-    border-left-color: var(--theme-dark);
+    background: var(--cyan);
+    color: var(--theme);
+    border-left-color: var(--pink);
 }
 .left-menu .top-link + li { border-top: 0; }
 
@@ -361,7 +427,7 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
 }
 
 .card-red { color: #c00000; }
-.card-back { color: var(--bar-text); background: var(--theme); }
+.card-back { color: var(--pink-light); background: var(--theme); border-color: var(--cyan); }
 /* Tight spacing, so the whole table fits on a laptop screen */
 .blackjack h1 { margin: 0 0 10px; }
 .blackjack h2 { margin: 10px 0 5px; }
@@ -370,3 +436,146 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
 .game-message { min-height: 1.6em; font-size: 20px; font-weight: bold; }
 .rules { display: inline-block; margin: 0; text-align: left; }
 .classwork button:disabled, .classwork input:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Dark mode extras */
+@media (prefers-color-scheme: dark) {
+    /* Lighter panel behind the content, between the menus */
+    main { position: relative; isolation: isolate; min-height: 100vh; }
+
+    main::before {
+        content: "";
+        position: absolute;
+        inset: calc(var(--header-height) + 10px) 10px calc(var(--footer-height) + 10px) calc(var(--menu-width) + 10px);
+        z-index: -1;
+        background: var(--panel);
+        border: 1px solid var(--slate-line);
+        border-radius: 10px;
+    }
+
+    main input:not([type="submit"]), main select, main textarea { background: var(--field); color: var(--text); }
+
+    /* The diagrams have dark lines and clear backgrounds */
+    .classwork img[src*="waterfall"], .classwork img[src*="agile"] { padding: 10px; background: #fff; border-radius: 8px; }
+
+    /* The coin pictures have white corners, so show only the round part */
+    .classwork img[src$="heads.png"], .classwork img[src$="tails.png"] { object-fit: cover; border-radius: 50%; }
+
+    .pie-chart path { stroke: var(--text); }
+    .pie-chart .swatch { outline: 1px solid var(--text); }
+}
+
+/* Small screens: both menus are closed until their header button is tapped.
+   Keep this last, so it overrides the rules above */
+@media (max-width: 768px) {
+    :root {
+        --menu-width: 0px;   /* the page gets the full width */
+        --footer-height: 0px; /* the footer sits after the content instead of floating */
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    main { flex: 1; width: 100%; min-height: 0; overflow-wrap: break-word; }
+
+    .site-header { padding: 0 8px; gap: 8px; justify-content: space-between; }
+    .site-name { font-size: 20px; }
+
+    .menu-toggle {
+        display: block;
+        min-width: 48px;
+        height: 44px;
+        padding: 0 12px;
+        font: bold 16px Arial, sans-serif;
+        color: var(--bar-text);
+        background: var(--slate);
+        border: 0;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .menu-toggle[aria-expanded="true"] { background: var(--pink-dark); color: #fff; }
+    .menu-toggle:focus-visible { outline: 2px solid var(--bar-text); }
+
+    /* Dims the page behind an open menu. Tapping it closes the menu */
+    .menu-open .menu-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 24;
+        background: rgba(0, 0, 0, 0.45);
+    }
+
+    /* Side menu: slides in from the left */
+    .left-menu {
+        z-index: 25;
+        width: min(280px, 80vw);
+        visibility: hidden;
+        transform: translateX(-100%);
+        overscroll-behavior: contain;
+    }
+
+    .left-menu.open { visibility: visible; transform: none; }
+
+    /* Main menu: drops down from the header, with every link listed */
+    .main-menu {
+        display: none;
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - var(--header-height));
+        max-height: calc(100dvh - var(--header-height));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--theme-dark);
+    }
+
+    .main-menu.open { display: block; }
+    .menu { display: block; padding-bottom: 10px; }
+    .menu a { line-height: 44px; }
+
+    /* Group names are only headings here */
+    .menu > li > a, .menu > li:hover > a { font-size: 17px; color: var(--pink-light); background: var(--theme-darker); pointer-events: none; }
+
+    .dropdown {
+        display: block;
+        position: static;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+        white-space: normal;
+    }
+
+    .dropdown a { padding-left: 30px; }
+
+    .site-footer {
+        position: static;
+        height: auto;
+        padding: 8px 15px;
+        flex-wrap: wrap;
+        gap: 0 20px;
+        font-size: 14px;
+    }
+
+    .site-footer a { padding: 10px 0; }
+
+    .color-box { padding: 60px 15px; }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .left-menu { transition: transform 0.2s, visibility 0.2s; }
+}
+
+/* The buttons need JavaScript, so without it the main menu sits open on the page */
+@media (max-width: 768px) and (scripting: none) {
+    .menu-toggle { display: none; }
+    .main-menu { display: block; position: static; max-height: none; }
+    .site-header { position: static; height: auto; flex-direction: column; align-items: stretch; }
+    main { padding-top: 20px; }
+}
