@@ -47,6 +47,7 @@
                     <li><a href="https://github.com/nanobanano27">GitHub</a></li>
                 </ul>
             </li>
+            <li><a href="/blog/index.html">Blog</a></li>
         </ul>
     </nav>
 </header>

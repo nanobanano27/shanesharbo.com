@@ -466,7 +466,7 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
 
 /* Small screens: both menus are closed until their header button is tapped.
    Keep this last, so it overrides the rules above */
-@media (max-width: 768px) {
+@media (max-width: 860px) {
     :root {
         --menu-width: 0px;   /* the page gets the full width */
         --footer-height: 0px; /* the footer sits after the content instead of floating */
@@ -540,8 +540,9 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
     .menu { display: block; padding-bottom: 10px; }
     .menu a { line-height: 44px; }
 
-    /* Group names are only headings here */
-    .menu > li > a, .menu > li:hover > a { font-size: 17px; color: var(--pink-light); background: var(--theme-darker); pointer-events: none; }
+    /* Group names are only headings here. Blog is a real link, so it stays tappable */
+    .menu > li > a { font-size: 17px; }
+    .menu > li > a[href="#"] { color: var(--pink-light); background: var(--theme-darker); pointer-events: none; }
 
     .dropdown {
         display: block;
@@ -568,12 +569,12 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
     .color-box { padding: 60px 15px; }
 }
 
-@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
     .left-menu { transition: transform 0.2s, visibility 0.2s; }
 }
 
 /* The buttons need JavaScript, so without it the main menu sits open on the page */
-@media (max-width: 768px) and (scripting: none) {
+@media (max-width: 860px) and (scripting: none) {
     .menu-toggle { display: none; }
     .main-menu { display: block; position: static; max-height: none; }
     .site-header { position: static; height: auto; flex-direction: column; align-items: stretch; }
