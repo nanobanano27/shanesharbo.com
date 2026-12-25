@@ -153,8 +153,8 @@ a:hover { color: #ff0000; }
 #corner img { border-color: #ff00ff; }
 #links, #entries { overflow-wrap: anywhere; }
 /* The post and the list of recent posts scroll by themselves. The height fills the window:
-   the 250px is the room for the title, the bars and the borders */
-#links, #entries { height: var(--box); --box: max(280px, calc(100vh - 250px)); }
+   the 222px is the room for the title, the bars and the borders */
+#links, #entries { height: var(--box); --box: max(280px, calc(100vh - 222px)); }
 #post { height: var(--box); overflow-y: auto; }
 #recent { max-height: calc(var(--box) - 190px); overflow-y: auto; }
 #recent p { margin: 0 0 8px; }
@@ -265,9 +265,6 @@ mark { background: #ffff66; color: inherit; }
     </div>
 
   </td>
-</tr>
-<tr>
-  <td colspan="2" align="center" class="bar"><font size="1">Best viewed in 800x600</font></td>
 </tr>
 </table>
 
