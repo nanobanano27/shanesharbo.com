@@ -153,8 +153,8 @@ a:hover { color: #ff0000; }
 #corner img { border-color: #ff00ff; }
 #links, #entries { overflow-wrap: anywhere; }
 /* The post and the list of recent posts scroll by themselves. The height fills the window:
-   the 222px is the room for the title, the bars and the borders */
-#links, #entries { height: var(--box); --box: max(280px, calc(100vh - 222px)); }
+   the 250px is the room for the title, the bars and the borders */
+#links, #entries { height: var(--box); --box: max(280px, calc(100vh - 250px)); }
 #post { height: var(--box); overflow-y: auto; }
 #recent { max-height: calc(var(--box) - 190px); overflow-y: auto; }
 #recent p { margin: 0 0 8px; }
@@ -265,6 +265,9 @@ mark { background: #ffff66; color: inherit; }
     </div>
 
   </td>
+</tr>
+<tr>
+  <td colspan="2" class="bar"><marquee scrollamount="4">*~*~* Gotta blog 'em all! *~*~* It's over 9000!!! *~*~* Have you tried turning it off and on again? *~*~* Under construction since 2026 *~*~*</marquee></td>
 </tr>
 </table>
 
