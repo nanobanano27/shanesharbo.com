@@ -2,11 +2,11 @@
 // Nano's Blog. The front page text is in home.html. Every post is its own file in the posts folder,
 // so this page never needs editing for a new post.
 //
-// NEW POST: copy posts/_template.html to posts/YEAR-MONTH-DAY-short-name.html, like posts/2026-12-25-christmas.html
+// NEW POST: run the command blog (~/bin/blog), it does all of this for you. Or by hand: copy posts/_template.html to posts/YEAR-MONTH-DAY-short-name.html, like posts/2026-12-25-christmas.html
 //   The first line of the file is the title, the rest is the post. The date comes from the file name.
 //   The newest few posts are linked on the left. When there are more than that,
 //   an Archive link appears, to a page with every post. Saving the file publishes it.
-//   Two posts on one day: name them 2026-12-25-1-name and 2026-12-25-2-name.
+//   A second post on one day: put a 2 after the date, like 2026-12-25-2-name.
 
 const RECENT_POSTS = 8; // how many posts the side bar lists
 
@@ -27,7 +27,9 @@ foreach (glob(__DIR__ . '/posts/*.html') as $file) {
         'text' => $parts[1] ?? '',
     ];
 }
-krsort($posts, SORT_STRING);
+// By date, then by the number after the date for posts from the same day (no number counts as 1)
+$order = fn($name) => [substr($name, 0, 10), preg_match('/\A.{10}-(\d{1,2})-/', $name, $n) ? (int) $n[1] : 1, $name];
+uksort($posts, fn($a, $b) => $order($b) <=> $order($a));
 
 // What to show: a post (index.php?post=name, or ?post=newest), the archive, or else the front page
 $current = $_GET['post'] ?? null;
@@ -161,7 +163,7 @@ a:hover { color: #ff0000; }
 #search input { font: 12px Verdana, Arial, Helvetica, sans-serif; vertical-align: middle; }
 mark { background: #ffff66; color: inherit; }
 .archived { margin: 4px 0 4px 15px; }
-#entries img { max-width: 100%; }
+#entries img { max-width: 100%; height: auto; }
 
 /* Phones: put the links box above the blog */
 @media (max-width: 500px) {
@@ -187,8 +189,7 @@ mark { background: #ffff66; color: inherit; }
   <td colspan="2" bgcolor="#000066">
     <table width="100%" cellpadding="0" cellspacing="0"><tr>
       <td align="center"><h1 aria-label="Nano's Blog"><span style="--n:0">N</span><span style="--n:1">a</span><span style="--n:2">n</span><span style="--n:3">o</span><span style="--n:4">'</span><span style="--n:5">s</span> <span style="--n:6">B</span><span style="--n:7">l</span><span style="--n:8">o</span><span style="--n:9">g</span></h1></td>
-      <!-- Sneezing man: Fred Ott's Sneeze, 1894, public domain (Wikimedia Commons) -->
-      <td id="corner" align="center"><a href="/index.php"><img src="sneeze.gif" width="120" height="85" border="2" alt="" title="Back to the main site"><br>Back to main site</a></td>
+      <td id="corner" align="center"><a href="/index.php"><img src="assets/animeSoccer.gif" width="120" height="89" border="2" alt="" title="Back to the main site"><br>Back to main site</a></td>
     </tr></table>
   </td>
 </tr>
