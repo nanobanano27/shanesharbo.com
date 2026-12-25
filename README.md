@@ -20,6 +20,11 @@ My personal website, for my resume and the web projects I have been working on. 
 **Personal projects** (`personal/`)
 
 - Blackjack, played in the browser
+- Voice Translator, using the speech and translation built into the browser
+
+**Blog** (`blog/`)
+
+- A 2001-style blog with an archive and search. Each post is one file in `blog/posts/`
 
 ## Built with
 
@@ -30,7 +35,11 @@ PHP, HTML, CSS and JavaScript, with no frameworks. It runs on an Apache web serv
 | File | What it does |
 |---|---|
 | `index.php` | Home page |
-| `resume.php` | Resume (coming soon) |
+| `resume.php` | Resume, with a PDF version to download |
+| `contact.php` | Contact form (a test version, it does not send anything yet) |
+| `menu.php` | The list of links for the menu, the home page buttons and the tab pages |
+| `tab.php` | A page for each menu tab, with its links and descriptions |
+| `error.php` | "Page not found" page |
 | `header.php` | Top of every page, including the main menu |
 | `leftmenu.php` | "On This Page" menu, built from each page's headings |
 | `footer.php` | Bottom of every page |

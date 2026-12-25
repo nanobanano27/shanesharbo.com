@@ -89,7 +89,7 @@ include __DIR__ . '/../leftmenu.php';
     <?php foreach ($examples as $n => $code): ?>
         <h2>PHP Example #<?= $n ?>: <?= htmlspecialchars($titles[$n]) ?></h2>
         <div class="php-code"><?php highlight_string($code); ?></div>
-        <p><a href="ex<?= $n ?>.php">Run it now</a></p>
+        <p><a class="glow-button" href="ex<?= $n ?>.php"><span>Run it now</span></a></p>
     <?php endforeach; ?>
 </main>
 

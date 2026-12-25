@@ -34,11 +34,11 @@ include __DIR__ . '/../leftmenu.php';
 
         if (($_POST['faid'] ?? '') === 'y') {
             echo '<h2>Helpful web resources</h2>'
-                . '<p><a href="https://www.hfcc.edu/financial-aid">HFCC Financial Aid</a></p>';
+                . '<p><a class="glow-button" href="https://www.hfcc.edu/financial-aid"><span>HFCC Financial Aid</span></a></p>';
         }
     }
     ?>
-    <p><a href="tuition.php">Go back</a></p>
+    <p><a class="glow-button" href="tuition.php"><span>Go back</span></a></p>
 </main>
 
 <?php include __DIR__ . '/../footer.php'; ?>

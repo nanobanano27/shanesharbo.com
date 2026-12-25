@@ -20,6 +20,7 @@
     --pink: #e83ecb;
     --pink-dark: #b0179a;    /* pink behind white text */
     --pink-light: #ff94ea;   /* pink text on navy and slate */
+    --purple: #6d28d9;       /* with pink in the glow of the header buttons */
     --cyan: #22d3ee;
     --cyan-light: #7ce8f8;   /* button hover */
     --cyan-dark: #0b6478;    /* cyan text on light grey */
@@ -137,8 +138,9 @@ main {
     padding: 0;
 }
 
-.menu { display: flex; }
+.menu { display: flex; gap: 8px; }
 .menu li { position: relative; }
+.menu > li { display: flex; align-items: center; height: var(--header-height); }
 
 .menu a {
     display: block;
@@ -149,12 +151,54 @@ main {
     transition: background 0.15s;
 }
 
-.menu a:hover, .menu a:focus, .menu li:hover > a { background: var(--pink-dark); color: #fff; }
+/* From Uiverse.io by nima-mollazadeh - https://uiverse.io/nima-mollazadeh/terrible-panda-97
+   MIT License, Copyright (c) nima-mollazadeh (XoCode)
+   Glowing button: it fills with color and the glow fades in on hover. The text goes in a <span>.
+   Changed: one pink for the outline, a darker pink for the fill, a smaller pink and purple glow, sized for the header,
+   and it stays lit while its drop-down is open */
+.glow-button {
+    position: relative;
+    isolation: isolate;
+    padding: 14px 25px;
+    font-size: 1.25em;
+    color: #fff;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.glow-button:hover { color: #fff; } /* not the link hover color */
+.glow-button span { position: relative; z-index: 1; }
+
+.glow-button::before,
+.glow-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    transition: 0.5s;
+}
+
+.glow-button::before { border: 2px solid var(--pink); background: var(--theme); } /* outline, and the same background as the header */
+.glow-button::after { /* the glow, behind the button. blur: how far it spreads */
+    z-index: -1;
+    background: linear-gradient(45deg, var(--pink), var(--purple), var(--pink));
+    opacity: 0;
+    filter: blur(5px);
+}
+
+.glow-button:hover::before, .glow-button:focus-visible::before, .menu li:hover > .glow-button::before { background: var(--pink-dark); }
+.glow-button:hover::after, .glow-button:focus-visible::after, .menu li:hover > .glow-button::after { opacity: 0.7; }
+
+.menu > li > .glow-button { padding: 0 14px; font-size: 17px; line-height: 40px; }
 
 /* Drop-downs: open on hover, tap or keyboard focus */
 .dropdown {
     display: none;
     position: absolute;
+    z-index: 1;
     top: 100%;
     left: 0;
     min-width: 160px;
@@ -248,6 +292,7 @@ main {
 }
 
 .request-form input,
+.request-form textarea,
 .request-form button {
     width: 100%;
     padding: 10px;
@@ -255,7 +300,14 @@ main {
     border-radius: 6px;
 }
 
-.request-form input { border: 1px solid var(--border); }
+.request-form input,
+.request-form textarea { border: 1px solid var(--border); }
+.request-form textarea { font-family: inherit; resize: vertical; }
+
+/* What was typed, shown after sending */
+.form-result { max-width: 500px; margin: 20px auto; text-align: left; overflow-wrap: anywhere; }
+.form-result dt { font-weight: bold; }
+.form-result dd { margin: 0 0 12px; }
 
 .request-form button {
     margin-top: 10px;
@@ -290,6 +342,27 @@ main {
 }
 
 .classwork textarea { width: 100%; max-width: 800px; }
+
+/* Voice Translator: two boxes with the Swap button between them, on top of each other on small screens */
+.translator { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; gap: 15px; max-width: 1000px; margin: 20px auto; }
+main .translator > .glow-button { margin: 22px 0 0; } /* level with the drop-downs */
+@media (max-width: 860px) {
+    .translator { grid-template-columns: minmax(0, 1fr); }
+    main .translator > .glow-button { justify-self: center; margin: 0; }
+}
+.translator-status { min-height: 1.6em; } /* keeps its space when empty, so the page does not jump */
+.translator-status p { margin: 0; }
+/* On a computer the text boxes take the height that is left, so the page fits the window without a scroll bar */
+@media (min-width: 861px) {
+    .translator-page { padding-bottom: calc(var(--footer-height) + 5px); }
+    .translator-page h1 { margin: 0 0 10px; }
+    .translator-page > p { margin: 10px 0; }
+    .translator-page .translator { margin: 10px auto 5px; }
+    .translator-page .translator p { margin: 8px 0 0; }
+    .translator-page textarea { height: clamp(110px, calc(100vh - 505px), 420px); }
+}
+.translator label { display: block; font-weight: bold; }
+.translator select { max-width: 100%; margin: 4px 0 10px; }
 
 .classwork button,
 .classwork input[type="submit"] {
@@ -437,6 +510,128 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
 .rules { display: inline-block; margin: 0; text-align: left; }
 .classwork button:disabled, .classwork input:disabled { opacity: 0.45; cursor: not-allowed; }
 
+/* Pill-shaped buttons: rows on the home page, and any glow-button in its own <p> */
+.pill-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 900px; margin: 25px auto; }
+main .glow-button { display: inline-block; padding: 10px 22px; font-size: 18px; font-weight: bold; }
+main .glow-button, main .glow-button::before, main .glow-button::after { border-radius: 999px; }
+main .glow-button[hidden] { display: none; }
+main .glow-button:disabled { pointer-events: none; }
+main button.glow-button, main button.glow-button:hover { color: #fff; background: none; border: 0; } /* not the plain form button look */
+
+/* The table of links on a tab page. The whole row can be clicked */
+.link-table { width: 100%; max-width: 900px; margin: 25px auto; border-collapse: collapse; text-align: left; background: var(--field); }
+.link-table tr { position: relative; border: 1px solid var(--slate-line); }
+.link-table tr:nth-child(even) { background: var(--theme-light); }
+.link-table tr:hover, .link-table tr:focus-within { box-shadow: inset 5px 0 var(--pink); }
+.link-table th, .link-table td { padding: 14px 20px; }
+.link-table th { width: 34%; }
+.link-table a::after { content: ""; position: absolute; inset: 0; }
+@media (max-width: 600px) {
+    .link-table th, .link-table td { display: block; width: auto; }
+    .link-table th { padding-bottom: 0; }
+    .link-table td { padding-top: 4px; }
+}
+
+/* Error page */
+.error-code { margin: 20px 0 0; font-size: clamp(90px, 22vw, 170px); font-weight: bold; line-height: 1; color: var(--pink); }
+.error-page h1 { margin-top: 0; }
+.error-page h2 { margin-top: 35px; color: var(--subheading); }
+
+/* Home page */
+.home > section { max-width: 900px; margin: 0 auto 35px; }
+.home h2 { margin: 0 0 15px; color: var(--subheading); }
+
+/* Welcome banner. For a picture behind the text, add it to the background:
+   background: linear-gradient(rgba(12, 21, 38, 0.75), rgba(12, 21, 38, 0.75)), url("/images/NAME.jpg") center / cover; */
+.home .hero {
+    margin-top: 10px;
+    padding: 40px 25px 25px;
+    background: var(--theme);
+    border: 1px solid var(--slate-line);
+    border-radius: 14px;
+    color: var(--bar-text);
+}
+.hero h1 { margin: 0; font-size: clamp(30px, 6vw, 46px); line-height: 1.2; color: #fff; }
+.hero-greeting { margin: 0 0 5px; font-size: 18px; font-weight: bold; color: var(--pink-light); }
+.hero-time { margin: 0; font-size: 14px; }
+
+.about { text-align: left; }
+.about ul { padding-left: 22px; }
+.about li + li { margin-top: 6px; }
+
+/* Resume: a navy band on top, a side bar on the left and the main part on the right */
+.resume-sheet {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    grid-template-areas: "top top" "side main";
+    max-width: 1000px;
+    margin: 10px auto;
+    overflow: hidden;
+    text-align: left;
+    background: var(--field);
+    border: 1px solid var(--slate-line);
+    border-radius: 10px;
+}
+
+.resume-top {
+    grid-area: top;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding: 22px 28px;
+    background: var(--theme);
+    color: var(--bar-text);
+}
+.resume-top h1 { width: fit-content; margin: 0; color: #fff; text-transform: uppercase; letter-spacing: 2px; line-height: 1.2; }
+.resume-top h1::after { width: 100%; margin: 8px 0; } /* as long as the name */
+.resume-top p { margin: 0; }
+
+.resume-main { grid-area: main; min-width: 0; padding: 22px 28px; }
+.resume-side { grid-area: side; min-width: 0; padding: 22px 20px; background: var(--theme-light); overflow-wrap: anywhere; }
+
+.resume section + section { margin-top: 26px; }
+.resume h2 {
+    margin: 0 0 12px;
+    padding-bottom: 4px;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--subheading);
+    border-bottom: 2px solid currentColor;
+}
+.resume h3 { margin: 0; font-size: 17px; color: var(--heading); }
+.resume ul { margin: 6px 0 0; padding-left: 20px; }
+.resume section p { margin: 0; }
+.resume .resume-contact { margin: 0; padding: 0; list-style: none; }
+.resume-contact li + li { margin-top: 6px; }
+.resume-contact span { white-space: nowrap; } /* no line break at a hyphen */
+
+/* Side bar: a little smaller, everything in one column */
+.resume-side { font-size: 15px; }
+.resume-side h3 { font-size: 15px; }
+.resume-skills > div + div { margin-top: 14px; }
+.resume-side .resume-job > p + p { margin-top: 6px; }
+
+/* Main part: job title on the left, dates on the right, everything else below */
+.resume-main .resume-job { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; }
+.resume-job + .resume-job { margin-top: 20px; }
+.resume-main .resume-job > :not(h3, .resume-dates) { grid-column: 1 / -1; }
+.resume-dates { font-weight: bold; }
+.resume-place { font-style: italic; }
+
+.resume-download a {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--cyan);
+    border-radius: 6px;
+    color: var(--theme);
+    font-weight: bold;
+    text-decoration: none;
+}
+.resume-download a:hover, .resume-download a:focus { background: var(--cyan-light); }
+
 /* Dark mode extras */
 @media (prefers-color-scheme: dark) {
     /* Lighter panel behind the content, between the menus */
@@ -492,14 +687,10 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
         height: 44px;
         padding: 0 12px;
         font: bold 16px Arial, sans-serif;
-        color: var(--bar-text);
-        background: var(--slate);
-        border: 0;
-        border-radius: 6px;
-        cursor: pointer;
     }
 
-    .menu-toggle[aria-expanded="true"] { background: var(--pink-dark); color: #fff; }
+    /* The button of the open menu stays lit */
+    .menu-toggle[aria-expanded="true"]::before { background: var(--pink-dark); }
     .menu-toggle:focus-visible { outline: 2px solid var(--bar-text); }
 
     /* Dims the page behind an open menu. Tapping it closes the menu */
@@ -538,11 +729,17 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
 
     .main-menu.open { display: block; }
     .menu { display: block; padding-bottom: 10px; }
-    .menu a { line-height: 44px; }
+    .menu > li { display: block; height: auto; }
+    .menu a, .menu > li > .glow-button { padding: 0 15px; line-height: 44px; }
 
-    /* Group names are only headings here. Blog is a real link, so it stays tappable */
+    /* In the list these are plain links, not buttons */
+    .menu .glow-button { background: none; border-radius: 0; }
+    .menu .glow-button::before, .menu .glow-button::after { display: none; }
+    .menu > li > a:hover, .menu > li > a:focus { background: var(--pink-dark); }
+
+    /* Tabs with links under them look like headings. Tapping one opens its page */
     .menu > li > a { font-size: 17px; }
-    .menu > li > a[href="#"] { color: var(--pink-light); background: var(--theme-darker); pointer-events: none; }
+    .menu > li > a:not(:only-child):not(:hover, :focus) { color: var(--pink-light); background: var(--theme-darker); }
 
     .dropdown {
         display: block;
@@ -567,6 +764,11 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
     .site-footer a { padding: 10px 0; }
 
     .color-box { padding: 60px 15px; }
+
+    /* The resume side bar goes below the main part */
+    .resume-sheet { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "main" "side"; margin: 0; }
+    .resume-top, .resume-main, .resume-side { padding: 18px 16px; }
+    .resume-main .resume-job { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
@@ -579,4 +781,46 @@ html { scroll-padding: calc(var(--header-height) + 20px) 0 calc(var(--footer-hei
     .main-menu { display: block; position: static; max-height: none; }
     .site-header { position: static; height: auto; flex-direction: column; align-items: stretch; }
     main { padding-top: 20px; }
+}
+
+/* Printing: only the page content, in dark text on white.
+   The resume PDF is made from this, so remake it after changing resume.php */
+@page { margin: 0.35in; }
+
+@media print {
+    :root { --page-color: #fff; --field: #fff; --text: #1f2937; --heading: #1b2a49; --subheading: #1b2a49; --link: #1b2a49; --theme-light: #eef2f7; }
+    .site-header, .left-menu, .menu-backdrop, .site-footer, .resume-download, main::before { display: none !important; }
+    body { display: block; min-height: 0; }
+    main { padding: 0; min-height: 0; }
+
+    /* Same two columns as on the site. The height makes the side bar reach the bottom of the page */
+    .resume { font-size: 9.6pt; line-height: 1.33; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .resume-sheet {
+        grid-template-columns: 2.2in 1fr;
+        grid-template-areas: "top top" "side main";
+        grid-template-rows: auto 1fr;
+        min-height: 10.2in;
+        max-width: none;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+    .resume-top { padding: 0.16in 0.25in; }
+    .resume-top h1 { font-size: 22pt; }
+    .resume-top h1::after { height: 3px; margin: 5px 0; }
+    .resume-main { padding: 0.17in 0.05in 0 0.22in; }
+    .resume-side { padding: 0.17in 0.14in; font-size: 9pt; line-height: 1.2; }
+    .resume-side section + section { margin-top: 12px; }
+    .resume section + section { margin-top: 15px; }
+    /* No wide letter spacing here: programs that read the PDF would see PROF IL E */
+    .resume h1, .resume h2 { letter-spacing: 0; }
+    .resume h2 { margin-bottom: 7px; padding-bottom: 2px; font-size: 10.5pt; border-bottom-width: 1px; break-after: avoid; }
+    .resume h3 { font-size: 10.3pt; }
+    .resume-side h3 { font-size: 9.5pt; }
+    .resume ul { margin-top: 3px; padding-left: 16px; }
+    .resume li + li { margin-top: 1.5px; }
+    .resume-skills > div + div { margin-top: 7px; }
+    .resume-main .resume-job { grid-template-columns: 1fr auto; break-inside: avoid; }
+    .resume-job + .resume-job { margin-top: 11px; }
+    .resume a { text-decoration: none; }
 }

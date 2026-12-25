@@ -14,7 +14,7 @@ include __DIR__ . '/../leftmenu.php';
     echo '<p>Today is ' . date("l n/j/Y g:i:s A") . '</p>';
     echo '<p>Go to <a href="https://www.w3schools.com/css/">W3 Schools CSS</a></p>';
     ?>
-    <p><a href="php1b.php">Back to the PHP examples</a></p>
+    <p><a class="glow-button" href="php1b.php"><span>Back to the PHP examples</span></a></p>
 </main>
 
 <?php include __DIR__ . '/../footer.php'; ?>

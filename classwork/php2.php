@@ -43,7 +43,7 @@ include __DIR__ . '/../leftmenu.php';
         <?php foreach ($programs as [$label, $page, $file]): ?>
             <h3 data-section="<?= $label ?>"><?= $label ?></h3>
             <div class="php-code"><?php highlight_string(program_code($file)); ?></div>
-            <p><a href="<?= $page ?>">Run it now</a></p>
+            <p><a class="glow-button" href="<?= $page ?>"><span>Run it now</span></a></p>
         <?php endforeach; ?>
     <?php endforeach; ?>
 </main>

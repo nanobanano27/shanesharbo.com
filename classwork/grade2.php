@@ -40,7 +40,7 @@ include __DIR__ . '/../leftmenu.php';
             echo 'Which is an E.</p>';
     }
     ?>
-    <p><a href="grade.php">Go back</a></p>
+    <p><a class="glow-button" href="grade.php"><span>Go back</span></a></p>
 </main>
 
 <?php include __DIR__ . '/../footer.php'; ?>

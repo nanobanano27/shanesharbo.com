@@ -27,7 +27,7 @@ include __DIR__ . '/../leftmenu.php';
         % of Heads = <?= $heads / 20 * 100 ?><br>
         % of Tails = <?= $tails / 20 * 100 ?>
     </p>
-    <p><a href="coin.php">Flip again</a></p>
+    <p><a class="glow-button" href="coin.php"><span>Flip again</span></a></p>
 </main>
 
 <?php include __DIR__ . '/../footer.php'; ?>

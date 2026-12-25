@@ -40,7 +40,7 @@ include __DIR__ . '/../leftmenu.php';
             . '% of Tails = ' . round($tails / $flips * 100, 1) . '</p>';
     }
     ?>
-    <p><a href="flip.php">Go back</a></p>
+    <p><a class="glow-button" href="flip.php"><span>Go back</span></a></p>
 </main>
 
 <?php include __DIR__ . '/../footer.php'; ?>

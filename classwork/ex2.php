@@ -22,7 +22,7 @@ include __DIR__ . '/../leftmenu.php';
             document.getElementById('output').innerText = 'Answer = <?= $product ?>';
         }
     </script>
-    <p><a href="php1b.php">Back to the PHP examples</a></p>
+    <p><a class="glow-button" href="php1b.php"><span>Back to the PHP examples</span></a></p>
 </main>
 
 <?php include __DIR__ . '/../footer.php'; ?>

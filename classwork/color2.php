@@ -30,7 +30,7 @@ include __DIR__ . '/../leftmenu.php';
         colorBox('cyan', 'black');    // green + blue
     }
     ?>
-    <p><a href="color.php">Go back</a></p>
+    <p><a class="glow-button" href="color.php"><span>Go back</span></a></p>
 </main>
 
 <?php include __DIR__ . '/../footer.php'; ?>

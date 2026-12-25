@@ -31,7 +31,7 @@ include __DIR__ . '/../leftmenu.php';
             echo '<p><strong>You Lose.</strong></p>';
     }
     ?>
-    <p><a href="prs.php">Play again</a></p>
+    <p><a class="glow-button" href="prs.php"><span>Play again</span></a></p>
 </main>
 
 <?php include __DIR__ . '/../footer.php'; ?>

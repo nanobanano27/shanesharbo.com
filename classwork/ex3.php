@@ -12,7 +12,7 @@ include __DIR__ . '/../leftmenu.php';
         <li><a href="https://www.ieee.org/about/corporate/governance/p7-8">IEEE Code of Ethics</a></li>
         <li><a href="https://www.sans.org/white-papers/1535">SANS IT Code of Ethics</a></li>
     </ol>
-    <p><a href="php1b.php">Back to the PHP examples</a></p>
+    <p><a class="glow-button" href="php1b.php"><span>Back to the PHP examples</span></a></p>
 </main>
 
 <?php include __DIR__ . '/../footer.php'; ?>
