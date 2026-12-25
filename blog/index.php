@@ -189,7 +189,7 @@ mark { background: #ffff66; color: inherit; }
   <td colspan="2" bgcolor="#000066">
     <table width="100%" cellpadding="0" cellspacing="0"><tr>
       <td align="center"><h1 aria-label="Nano's Blog"><span style="--n:0">N</span><span style="--n:1">a</span><span style="--n:2">n</span><span style="--n:3">o</span><span style="--n:4">'</span><span style="--n:5">s</span> <span style="--n:6">B</span><span style="--n:7">l</span><span style="--n:8">o</span><span style="--n:9">g</span></h1></td>
-      <td id="corner" align="center"><a href="/index.php"><img src="assets/animeSoccer.gif" width="120" height="89" border="2" alt="" title="Back to the main site"><br>Back to main site</a></td>
+      <td id="corner" align="center"><a href="/index.php"><img src="assets/brock.gif" width="120" height="90" border="2" alt="" title="Back to the main site"><br>Back to main site</a></td>
     </tr></table>
   </td>
 </tr>
