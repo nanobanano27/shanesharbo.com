@@ -161,6 +161,7 @@ a:hover { color: #ff0000; }
 #recent .current { font-weight: bold; }
 #search { margin: 15px 0; }
 #search input { font: 12px Verdana, Arial, Helvetica, sans-serif; vertical-align: middle; }
+marquee img { vertical-align: middle; }
 mark { background: #ffff66; color: inherit; }
 .archived { margin: 4px 0 4px 15px; }
 #entries img { max-width: 100%; height: auto; }
@@ -267,7 +268,7 @@ mark { background: #ffff66; color: inherit; }
   </td>
 </tr>
 <tr>
-  <td colspan="2" class="bar"><marquee scrollamount="4">*~*~* Gotta blog 'em all! *~*~* It's over 9000!!! *~*~* Have you tried turning it off and on again? *~*~* Under construction since 2026 *~*~*</marquee></td>
+  <td colspan="2" class="bar"><marquee scrollamount="4">*~*~* It's over 9000!!! *~*~* Have you tried turning it off and on again? *~*~* Under construction since <img src="assets/1999.gif" width="78" height="34" alt="1999"> *~*~*</marquee></td>
 </tr>
 </table>
 
